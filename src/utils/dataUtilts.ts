@@ -1,8 +1,16 @@
-import type { FileItem, Filter, FolderItem, NodeItem } from "../types";
+import {
+  isFile,
+  isFolder,
+  isValidFileType,
+  type Filter,
+  type FolderItem,
+  type NodeItem,
+  type RawData,
+} from "../types";
 
 export function mapToFolder(
   name: string,
-  data: NodeItem[],
+  data: RawData[],
   previousFolder?: FolderItem
 ) {
   const root: FolderItem = {
@@ -13,16 +21,16 @@ export function mapToFolder(
     PreviousFolder: previousFolder ? previousFolder : null,
   };
 
-  data.forEach((item, index) => {
-    if (item.type === "folder") {
-      const subFolder = item as FolderItem;
-      subFolder.index = index;
-      subFolder.PreviousFolder = root;
-      root.children.push(subFolder);
+  const nodes = data.map((x, index) => mapToNode(x, index));
+
+  nodes.forEach((item, index) => {
+    if (isFolder(item)) {
+      item.index = index;
+      item.PreviousFolder = root;
+      root.children.push(item);
     } else {
-      const file = item as FileItem;
-      file.index = index;
-      root.children.push(file);
+      item.index = index;
+      root.children.push(item);
     }
   });
 
@@ -56,13 +64,39 @@ export function itemsInFolder(
   }
 }
 
+function mapToNode(item: RawData, index: number): NodeItem {
+  if (item.children) {
+    return {
+      children: item.children.map((x, index) => mapToNode(x, index)),
+      index: index,
+      name: item.name,
+      type: "folder",
+    };
+  }
+
+  if (!item.added) {
+    throw new Error(`Missing 'added' field for file: ${item.name}`);
+  }
+
+  if (!isValidFileType(item.type)) {
+    throw new Error(`Invalid file type: ${item.type}`);
+  }
+
+  return {
+    added: item.added,
+    index: index,
+    name: item.name,
+    type: item.type,
+  };
+}
+
 function sortByDate(items: NodeItem[]) {
-  const files = items.filter((x) => x.type !== "folder") as FileItem[];
-  const folders = items.filter((x) => x.type === "folder");
+  const files = items.filter((x) => isFile(x));
+  const folders = items.filter((x) => isFolder(x));
 
   const sortedFiles = files.sort((a, b) => {
-    const fileA = a as FileItem;
-    const fileB = b as FileItem;
+    const fileA = a;
+    const fileB = b;
     return new Date(fileA.added).getTime() - new Date(fileB.added).getTime();
   });
 

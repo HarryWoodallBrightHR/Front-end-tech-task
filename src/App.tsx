@@ -1,6 +1,6 @@
 import { useState } from "react";
 import NodeGrid from "./components/NodeGrid";
-import type { Filter, FolderItem, NodeItem } from "./types";
+import type { Filter, FolderItem, RawData } from "./types";
 import data from "./assets/data.json";
 import { mapToFolder } from "./utils/dataUtilts";
 import FolderStackContext from "./hooks/useFolderStack";
@@ -9,7 +9,7 @@ import FilterSelect from "./components/FilterSelect";
 import SearchBar from "./components/SearchBar";
 
 function App() {
-  const nodes = data as unknown as NodeItem[];
+  const nodes: RawData[] = data;
   const [currentFolder, setCurrentFolder] = useState<FolderItem>(
     mapToFolder("root", nodes)
   );

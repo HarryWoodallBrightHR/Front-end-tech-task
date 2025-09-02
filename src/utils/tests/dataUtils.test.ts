@@ -5,9 +5,9 @@ import { itemsInFolder, mapToFolder } from "../dataUtilts";
 describe("MapToFolder function", () => {
   it("maps files to folder", () => {
     const files: NodeItem[] = [
-      { index: 0, name: "File 1", type: "doc" },
-      { index: 1, name: "File 2", type: "pdf" },
-      { index: 2, name: "File 3", type: "csv" },
+      { index: 0, name: "File 1", type: "doc", added: "01/01/01" },
+      { index: 1, name: "File 2", type: "pdf", added: "02/02/02" },
+      { index: 2, name: "File 3", type: "csv", added: "03/03/03" },
     ];
     const name = "FolderName";
 
@@ -45,7 +45,7 @@ describe("MapToFolder function", () => {
 
   it("maps folders to folder", () => {
     const folders: NodeItem[] = [
-      { index: 0, name: "Folder 1", type: "folder" },
+      { index: 0, name: "Folder 1", type: "folder", children: [] },
     ];
     const name = "FolderName";
 
