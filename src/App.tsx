@@ -2,7 +2,7 @@ import { useState } from "react";
 import NodeGrid from "./components/NodeGrid";
 import type { Filter, FolderItem, RawData } from "./types";
 import data from "./assets/data.json";
-import { mapToFolder } from "./utils/dataUtilts";
+import { mapToFolder } from "./utils/dataUtils";
 import FolderStackContext from "./hooks/useFolderStack";
 import BackButton from "./components/BackButton";
 import FilterSelect from "./components/FilterSelect";

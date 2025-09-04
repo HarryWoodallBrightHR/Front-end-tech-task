@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import type { Filter } from "../types";
+import { FILTER_OPTIONS } from "../constants/fileConstants";
 
 interface FilterSelectProps {
   onChange: (filter: Filter) => void;
@@ -19,9 +20,9 @@ const FilterSelect: FC<FilterSelectProps> = ({ onChange }) => {
         className="border rounded px-2 py-1"
         onChange={(e) => onChange(e.target.value as Filter)}
       >
-        <option value="none">None</option>
-        <option value="name">Name</option>
-        <option value="date">Date</option>
+        <option value={FILTER_OPTIONS[0]}>None</option>
+        <option value={FILTER_OPTIONS[1]}>Name</option>
+        <option value={FILTER_OPTIONS[2]}>Date</option>
       </select>
     </div>
   );

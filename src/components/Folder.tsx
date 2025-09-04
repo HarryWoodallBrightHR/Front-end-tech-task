@@ -1,7 +1,7 @@
 import { useContext, type FC } from "react";
 import type { FolderItem } from "../types";
 import FolderStackContext from "../hooks/useFolderStack";
-import { mapToFolder } from "../utils/dataUtilts";
+import { mapToFolder } from "../utils/dataUtils";
 
 interface Props {
   folder: FolderItem;

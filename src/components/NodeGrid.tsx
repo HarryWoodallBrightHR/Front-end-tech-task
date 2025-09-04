@@ -1,7 +1,7 @@
 import { type FC } from "react";
 import type { Filter, FolderItem } from "../types";
 import Node from "./Node";
-import { itemsInFolder } from "../utils/dataUtilts";
+import { itemsInFolder } from "../utils/dataUtils";
 
 interface Props {
   folder: FolderItem;

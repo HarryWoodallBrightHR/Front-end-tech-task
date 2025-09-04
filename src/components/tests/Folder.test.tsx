@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import Folder from "../Folder";
 import type { FolderItem } from "../../types";
 import FolderStackContext from "../../hooks/useFolderStack";
-import * as dataUtils from "../../utils/dataUtilts";
+import * as dataUtils from "../../utils/dataUtils";
 
 describe("Folder component", () => {
   const mockSetCurrentFolder = vi.fn();

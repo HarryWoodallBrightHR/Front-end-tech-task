@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FileItem, FolderItem, NodeItem } from "../../types";
-import { itemsInFolder, mapToFolder } from "../dataUtilts";
+import { itemsInFolder, mapToFolder } from "../dataUtils";
 
 describe("MapToFolder function", () => {
   it("maps files to folder", () => {

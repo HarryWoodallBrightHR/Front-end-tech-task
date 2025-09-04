@@ -1,7 +1,8 @@
+import { FILE_TYPES, FILTER_OPTIONS } from "./constants/fileConstants";
+
 type FolderType = "folder";
 
-const validFileTypes = ["pdf", "csv", "doc", "mov"] as const;
-export type FileType = (typeof validFileTypes)[number];
+export type FileType = (typeof FILE_TYPES)[number];
 
 interface BaseItem {
   index: number;
@@ -20,7 +21,7 @@ export interface FileItem extends BaseItem {
 }
 
 export type NodeItem = FolderItem | FileItem;
-export type Filter = "none" | "name" | "date";
+export type Filter = (typeof FILTER_OPTIONS)[number];
 
 export type RawData = {
   type: string;
@@ -37,7 +38,7 @@ export type RawDataChild = {
 };
 
 export function isValidFileType(type: string): type is FileType {
-  return validFileTypes.includes(type as FileType);
+  return FILE_TYPES.includes(type as FileType);
 }
 
 export function isFile(item: NodeItem | RawData): item is FileItem {
